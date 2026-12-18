@@ -120,6 +120,7 @@ Reference results for 3.4.1: `verify-core.mjs` 84 PASS / 0 FAIL; the test suites
 | [README.zh-CN.md](README.zh-CN.md) | 简体中文总览 |
 | [INSTALL.md](INSTALL.md) | Install, upgrade, verify, troubleshooting (English) |
 | [INSTALL.zh-CN.md](INSTALL.zh-CN.md) | 安装、升级、校验与排查（中文） |
+| [CHANGELOG.md](CHANGELOG.md) | Version index and release notes entry |
 | [SECURITY.md](SECURITY.md) | Security policy and reporting (bilingual) |
 | [LICENSE](LICENSE) | MIT licence |
 | [NOTICE](NOTICE) | Third-party notices, upstream licences, attribution |
