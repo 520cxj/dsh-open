@@ -8,6 +8,7 @@
 - Node.js：`>= 24.9.0`（`node -v`）
 - Profile：`web` 或 `desktop`，两者分开安装、分开应用；本文以 `web` 为例
 - profile 与状态盘可写；只读宿主使用运行时覆盖层
+- 验证深度：`0.3.0-rc.3` 是参考宿主（`--doctor` 与面板统计在该宿主上运行）；`rc.1`、`rc.2`、`rc.4` 仅做了安装器兼容判定与区间向量验证，`0.3.x` 正式版仅由声明的版本区间覆盖
 
 `$DSH_HOME` 未设置时由宿主解析（通常为 `~/.dsh`）。插件以包名 `dsh-purge` 安装，仓库与 Release 资产名为 `dsh-open`。
 
@@ -70,7 +71,7 @@ node --test scripts/armor-check.test.mjs scripts/runtime-guard.test.mjs scripts/
 node scripts/stamp-build.mjs --check
 ```
 
-3.4.1 参考结果：`verify-core.mjs` 84 PASS / 0 FAIL；23 项测试通过 / 0 失败；`stamp-build.mjs --check` 通过（140 files）。实际宿主以 `--status --json` 与 `--doctor` 输出为准。
+3.4.1 参考结果（在已安装 DSH 的宿主上）：`verify-core.mjs` 84 PASS / 0 FAIL；23 项测试通过 / 0 失败；`stamp-build.mjs --check` 通过（140 files）。在未安装 DSH 的机器上，`verify-core.mjs` 为 83 PASS / 1 FAIL（`宿主可写性探针有结构且自洽`，因 `hostWritableState()` 返回 `no_host`），这一项失败在宿主外属预期。实际宿主以 `--status --json` 与 `--doctor` 输出为准。
 
 ## 回滚与卸载
 
@@ -95,7 +96,8 @@ dsh plugin --profile web remove dsh-purge
 | 现象 | 检查 | 处理 |
 |---|---|---|
 | 安装被 `engines.dsh` 拒绝 | DSH 版本 | 使用 `>=0.3.0-rc.1 <0.4.0-rc.0` 范围内的 DSH；不要强行豁免 |
-| 安装后没有「y·破甲」入口 | `dsh.profile.bundles` 是否含 `dsh-purge` | 重新 `dsh plugin add`；完全退出并重启 |
+| 安装后没有「y·破甲」入口 | `dsh.profile.bundles` 是否含 `dsh-purge` | 用 `dsh plugin --profile web add <tarball 或 URL>` 重新安装；完全退出并重启 |
+| `verify-core.mjs` 出现 1 项 FAIL（`宿主可写性探针有结构且自洽`） | 本机是否装有 DSH | 宿主外属预期（83 PASS / 1 FAIL）；在装有 DSH 的机器上运行得 84 PASS / 0 FAIL |
 | 首次进入无法操作 | 是否阅读须知并勾选确认 | 清除站点数据后重新确认 |
 | 应用失败 `EROFS` | 宿主目录只读 | 保持 `$DSH_HOME` 可写；应用会走运行时覆盖层 |
 | 提示「带哨兵无备份」中间态 | 有补丁痕迹但无 `.dshpurge.bak` | 不要加 `--force`；执行 `--revert --force`，或重装同版本宿主恢复官方文件 |

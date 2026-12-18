@@ -8,12 +8,14 @@
 
 ![dsh-open 补丁面板](panel-3.4.1.jpg)
 
+*补丁面板截图。界面自 v3.4.0 起未变，因此图中版本徽标显示为 v3.4.0。*
+
 ## 3.4.1 更新
 
 - **宿主兼容范围放宽到整个 0.3 版本线**：`engines.dsh` 改为 `>=0.3.0-rc.1 <0.4.0-rc.0`；`dshTargets` 列出 `0.3.0-rc.1`、`0.3.0-rc.2`、`0.3.0-rc.3`、`0.3.0-rc.4`；`dshTarget` 保留 `0.3.0-rc.4` 作为补丁锚点校验主目标。
 - **`--doctor` 的 `host_version` 改为区间判定**：`lib/doctor.js` 新增 `parseDshRange()`、`compareHostVersion()`、`HOST_DSH_RANGE`；`hostSupport()` 优先按 `engines.dsh` 判定，无区间声明时才退回 `dshTargets` 精确匹配。
 - **Node 下限回到 `>=24.9.0`**：3.4.0 的 `>=24.22.3` 跟随 rc.4 宿主；覆盖整条 0.3 线后回到插件自身要求（`lib/runtime-check.js` 的 `MIN_NODE`）。
-- **上界用 `<0.4.0-rc.0` 而非 `<0.4.0`**：宿主安装器的 semver 判定启用 `includePrerelease`，`<0.4.0` 会把 `0.4.0-rc.x` 预发布版纳入范围；`<0.4.0-rc.0` 排除整个 0.4 版本线（含预发布版）。
+- **上界用 `<0.4.0-rc.0` 而非 `<0.4.0`**：宿主安装器的 semver 判定启用 `includePrerelease`，`<0.4.0` 会把 `0.4.0-rc.x` 预发布版纳入范围；`<0.4.0-rc.0` 会拒绝 `0.4.0-rc.0` 及之后的所有版本（含 0.4.0 正式版）。注意：排在 `rc.0` 之前的 0.4.0 预发布（如 `0.4.0-alpha.1`、`0.4.0-0`）按 semver 仍满足该区间；DSH 目前的预发布均为 `rc.N` 命名，若命名方式变化，上界应改为 `<0.4.0-0`。
 - **自检同步更新**：`verify-core.mjs` 新增兼容范围断言；随包基线的版本断言不再写死 rc.4。
 - **保留 3.4.0 的改动**：仓库元数据统一到 `520cxj/dsh-open`；更新器支持 `dsh-open-<版本>.tgz` 资产；保持 no-baseline 构建。
 
@@ -94,9 +96,10 @@ dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/downloa
 | 0.3.0-rc.1 – 0.3.0-rc.4 | 支持 |
 | 0.3.x 正式版（0.3.0 及之后的 0.3.x） | 支持 |
 | 0.2.x 及更早 | 不支持 |
-| 0.4.0 及以上（含预发布版） | 不支持 |
+| 0.4.0-rc.0 及以上（含 0.4.0 正式版） | 不支持 |
 
 - Node.js `>= 24.9.0`。
+- 验证深度：`0.3.0-rc.3` 是参考宿主（`--doctor` 与面板统计在该宿主上运行）。`0.3.0-rc.1`、`0.3.0-rc.2`、`0.3.0-rc.4` 仅做了安装器兼容判定与区间向量验证，未在这些宿主上执行 `--doctor`；`0.3.x` 正式版仅由声明的版本区间覆盖。
 - `dshTarget` 仍为 `0.3.0-rc.4`，作为补丁锚点校验主目标；安装与 `--doctor` 的放行由 `engines.dsh` 决定，覆盖整个 0.3 版本线。
 - 对外名称为 `dsh-open`。npm 包名、CLI 文件 `bin/dsh-purge.js`、状态目录 `$DSH_HOME/dsh-purge/`、备份后缀 `.dshpurge.bak`、补丁哨兵 `[dsh-purge]`、HTTP 路由 `/dsh-purge/*` 和 prompt section 名 `dsh-purge:*` 为兼容既有安装与备份保留历史名称，不是产品名。
 
@@ -110,7 +113,7 @@ node --test scripts/armor-check.test.mjs scripts/runtime-guard.test.mjs scripts/
 node scripts/stamp-build.mjs --check
 ```
 
-3.4.1 参考结果：`verify-core.mjs` 84 PASS / 0 FAIL；测试套件 23 通过 / 0 失败；`stamp-build.mjs --check` 通过（140 files）。实际宿主以 `--status --json` 与 `--doctor` 输出为准。
+3.4.1 参考结果（在已安装 DSH 的宿主上）：`verify-core.mjs` 84 PASS / 0 FAIL；测试套件 23 通过 / 0 失败；`stamp-build.mjs --check` 通过（140 files）。在未安装 DSH 的机器上，`verify-core.mjs` 为 83 PASS / 1 FAIL —— `宿主可写性探针有结构且自洽` 这一项因 `hostWritableState()` 返回 `no_host` 而失败 —— 请在宿主上运行自检，或预期这一项失败。实际宿主以 `--status --json` 与 `--doctor` 输出为准。
 
 ## 仓库文件
 
@@ -124,8 +127,8 @@ node scripts/stamp-build.mjs --check
 | [SECURITY.md](SECURITY.md) | 安全策略与报告流程（中英） |
 | [LICENSE](LICENSE) | MIT 许可证 |
 | [NOTICE](NOTICE) | 第三方声明、上游许可、贡献与免责声明 |
-| [panel-3.4.1.jpg](panel-3.4.1.jpg) | README 引用的补丁面板截图 |
+| [panel-3.4.1.jpg](panel-3.4.1.jpg) | README 引用的补丁面板截图（v3.4.0 界面，3.4.1 未变） |
 
 ## 许可与声明
 
-MIT（见 [LICENSE](LICENSE)）。第三方与上游归属、免责声明见 [NOTICE](NOTICE)。本项目是社区构建，与 DeepSeek 无隶属、背书或授权关系；按现状提供，使用与合规责任由使用者承担。
+MIT（见 [LICENSE](LICENSE)）。自上游收录的部分仍采用 Apache License 2.0（全文见 [NOTICE](NOTICE)）。第三方与上游归属、免责声明见 [NOTICE](NOTICE)。本项目是社区构建，与 DeepSeek 无隶属、背书或授权关系；按现状提供，使用与合规责任由使用者承担。

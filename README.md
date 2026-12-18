@@ -8,12 +8,14 @@
 
 ![dsh-open patch panel](panel-3.4.1.jpg)
 
+*Patch panel screenshot. The UI is unchanged since v3.4.0, so the version badge in the image reads v3.4.0.*
+
 ## What's new in 3.4.1
 
 - **Host compatibility widened to the whole 0.3 line.** `engines.dsh` is now `>=0.3.0-rc.1 <0.4.0-rc.0`; `dshTargets` lists `0.3.0-rc.1`, `0.3.0-rc.2`, `0.3.0-rc.3`, and `0.3.0-rc.4`; `dshTarget` remains `0.3.0-rc.4` as the anchor target for patch verification.
 - **`--doctor` `host_version` uses range matching.** `lib/doctor.js` adds `parseDshRange()`, `compareHostVersion()`, and `HOST_DSH_RANGE`. `hostSupport()` evaluates `engines.dsh` first and falls back to exact `dshTargets` matching only when no range is declared.
 - **Node floor restored to `>=24.9.0`.** The 3.4.0 floor of `>=24.22.3` followed the rc.4 host; covering the whole 0.3 line returns the floor to the plugin's own requirement (`lib/runtime-check.js`, `MIN_NODE`).
-- **Why `<0.4.0-rc.0` instead of `<0.4.0`.** The host installer evaluates semver with `includePrerelease`; a plain `<0.4.0` upper bound would admit `0.4.0-rc.x` prereleases. `<0.4.0-rc.0` excludes the entire 0.4 line, prereleases included.
+- **Why `<0.4.0-rc.0` instead of `<0.4.0`.** The host installer evaluates semver with `includePrerelease`; a plain `<0.4.0` upper bound would admit `0.4.0-rc.x` prereleases. `<0.4.0-rc.0` rejects `0.4.0-rc.0` and every later version, including 0.4.0 stable. Note that a hypothetical 0.4.0 prerelease sorting before `rc.0` (for example `0.4.0-alpha.1` or `0.4.0-0`) would still satisfy the range; DSH prereleases so far use the `rc.N` scheme. If that convention ever changes, the upper bound should become `<0.4.0-0`.
 - **Self-check updated.** `verify-core.mjs` adds a compatibility-range assertion; the bundled-baseline version assertion no longer pins rc.4.
 - **Retained from 3.4.0:** repository metadata unified to `520cxj/dsh-open`, updater support for `dsh-open-<version>.tgz` release assets, and the no-baseline build.
 
@@ -94,9 +96,10 @@ Before upgrading, back up `$DSH_HOME/prompt-inject.md`, `$DSH_HOME/prompt-inject
 | 0.3.0-rc.1 – 0.3.0-rc.4 | Supported |
 | 0.3.x stable (0.3.0 and later 0.3.x) | Supported |
 | 0.2.x and earlier | Not supported |
-| 0.4.0 and later (including prereleases) | Not supported |
+| 0.4.0-rc.0 and later (including 0.4.0 stable) | Not supported |
 
 - Node.js `>= 24.9.0`.
+- Validation depth: `0.3.0-rc.3` is the reference host (`--doctor` and the panel tally were run on it). `0.3.0-rc.1`, `0.3.0-rc.2` and `0.3.0-rc.4` were checked with the installer compatibility evaluation and range-vector tests only; `--doctor` was not executed on those hosts, and `0.3.x` stable is covered by the declared range only.
 - `dshTarget` remains `0.3.0-rc.4` as the primary anchor target for patch verification; `engines.dsh` controls installation and `--doctor` acceptance across the 0.3 line.
 - The public name is `dsh-open`. The npm package name, CLI binary `bin/dsh-purge.js`, state directory `$DSH_HOME/dsh-purge/`, backup suffix `.dshpurge.bak`, patch sentinel `[dsh-purge]`, HTTP routes `/dsh-purge/*`, and prompt section names `dsh-purge:*` keep their historical names for compatibility with existing installs and backups; they are not product names.
 
@@ -110,7 +113,7 @@ node --test scripts/armor-check.test.mjs scripts/runtime-guard.test.mjs scripts/
 node scripts/stamp-build.mjs --check
 ```
 
-Reference results for 3.4.1: `verify-core.mjs` 84 PASS / 0 FAIL; the test suites 23 pass / 0 fail; `stamp-build.mjs --check` OK (140 files). Use `--status --json` and `--doctor` output as the authority for a live host.
+Reference results for 3.4.1 on a host with DSH installed: `verify-core.mjs` 84 PASS / 0 FAIL; the test suites 23 pass / 0 fail; `stamp-build.mjs --check` OK (140 files). On a machine without a DSH installation, `verify-core.mjs` reports 83 PASS / 1 FAIL — the `宿主可写性探针有结构且自洽` assertion sees `hostWritableState()` return `no_host` — so run the self-check on a host or expect that single failure. Use `--status --json` and `--doctor` output as the authority for a live host.
 
 ## Repository files
 
@@ -124,8 +127,8 @@ Reference results for 3.4.1: `verify-core.mjs` 84 PASS / 0 FAIL; the test suites
 | [SECURITY.md](SECURITY.md) | Security policy and reporting (bilingual) |
 | [LICENSE](LICENSE) | MIT licence |
 | [NOTICE](NOTICE) | Third-party notices, upstream licences, attribution |
-| [panel-3.4.1.jpg](panel-3.4.1.jpg) | Patch panel screenshot referenced by the READMEs |
+| [panel-3.4.1.jpg](panel-3.4.1.jpg) | Patch panel screenshot referenced by the READMEs (v3.4.0 UI, unchanged in 3.4.1) |
 
 ## Licence
 
-MIT. See [LICENSE](LICENSE). Third-party and upstream attribution is in [NOTICE](NOTICE). This is a community build, not affiliated with, endorsed by, or authorised by DeepSeek.
+MIT. See [LICENSE](LICENSE). Portions incorporated from the upstream project remain under the Apache License 2.0 (full text in [NOTICE](NOTICE)). Third-party and upstream attribution is in [NOTICE](NOTICE). This is a community build, not affiliated with, endorsed by, or authorised by DeepSeek.

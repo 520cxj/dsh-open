@@ -12,3 +12,5 @@
 | v2.7.24 | 2026-12-06 | dsh-purge-2.7.24.tgz | DSH 0.2.2-rc.5 | 标签为 v2.7.12，包内版本为 2.7.24 |
 
 注：v3.0.0、v3.1.0、v3.3.0、v3.3.2、v3.3.3 为内部迭代版本，未单独发布，其变更已包含在后续公开版本中。npm 包名始终为 `dsh-purge`，3.3.4 起 Release 资产名改为 `dsh-open-<版本>.tgz`。
+
+注：v3.4.1 的发布包于 2026-12-18 重新打包，仅同步包内 `README.md`、`INSTALL.md`、`NOTICE` 文档（插件代码未改动，`package.json` 的 `builtAt` / `buildHash` 随文档更新），自检结果不变；新版 SHA-256 为 `2f48cfa7c1e22b4560ed09519283b8c500505989534521da2e82256ae2274e82`，以 Release 说明与 GitHub 资产摘要为准。

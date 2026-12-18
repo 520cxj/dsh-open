@@ -32,6 +32,9 @@ dsh-purge
 Copyright 2026 YuJunZhiXue
 
 Source: https://github.com/YuJunZhiXue/dsh-purge
+(Note: the original repository no longer resolves — HTTP 404 as of 2026-12-18.
+A public archive mirror is available at https://github.com/mmparko/dsh-purge;
+the attribution above is retained.)
 
 This product is licensed under the Apache License, Version 2.0.
 Derivative works must retain this NOTICE and attribution.
@@ -79,6 +82,14 @@ dsh-purge 合并增强版站在下列项目的肩膀上（按贡献排序）：
 3. By using this plugin you agree to comply with all applicable laws, target-system terms of service, and platform rules in your jurisdiction.
 4. This is a community merged build, not affiliated with DeepSeek. Upstream copyrights belong to their respective authors (see CREDITS.md); this repository is MIT-licensed (see LICENSE).
 5. Commercial reselling, gray-market profiteering, or unauthorized bulk attacks are strictly prohibited.
+
+## Quoted upstream texts
+
+The upstream texts below are reproduced verbatim. Figures in them (for example
+"23 Markdown instruction documents") and the upstream issue link
+(Jueze-2019/dsh-redteam-mode/issues) describe the upstream package at the time of
+the quote; this build ships 29 red-team skills. Issues about this repository
+belong at https://github.com/520cxj/dsh-open/issues .
 
 ## Full upstream licence texts
 

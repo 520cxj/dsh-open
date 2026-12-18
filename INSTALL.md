@@ -8,6 +8,7 @@
 - Node.js: `>= 24.9.0` (`node -v`)
 - Profile: `web` or `desktop`; profiles are installed and applied independently (examples use `web`)
 - Writable profile and state disk; read-only hosts use the runtime overlay
+- Validation depth: `0.3.0-rc.3` is the reference host (`--doctor` and the panel tally were run on it); `rc.1`, `rc.2` and `rc.4` are covered by installer compatibility evaluation and range-vector tests only, and `0.3.x` stable by the declared range only
 
 `$DSH_HOME` is resolved by the host when unset (usually `~/.dsh`). The plugin is installed under the package name `dsh-purge`, while the repository and release assets are named `dsh-open`.
 
@@ -70,7 +71,7 @@ node --test scripts/armor-check.test.mjs scripts/runtime-guard.test.mjs scripts/
 node scripts/stamp-build.mjs --check
 ```
 
-Reference results for 3.4.1: `verify-core.mjs` 84 PASS / 0 FAIL; 23 tests pass / 0 fail; `stamp-build.mjs --check` OK (140 files). Use `--status --json` and `--doctor` output as the authority for a live host.
+Reference results for 3.4.1 on a host with DSH installed: `verify-core.mjs` 84 PASS / 0 FAIL; 23 tests pass / 0 fail; `stamp-build.mjs --check` OK (140 files). On a machine without a DSH installation, `verify-core.mjs` reports 83 PASS / 1 FAIL (`宿主可写性探针有结构且自洽`, because `hostWritableState()` returns `no_host`); that single failure is expected outside a host. Use `--status --json` and `--doctor` output as the authority for a live host.
 
 ## Rollback and uninstall
 
@@ -95,7 +96,8 @@ dsh plugin --profile web remove dsh-purge
 | Symptom | Check | Action |
 |---|---|---|
 | Installation rejected with an `engines.dsh` message | DSH version | Use DSH in `>=0.3.0-rc.1 <0.4.0-rc.0`; do not force an exemption |
-| No "y·破甲" entry after installation | `dsh.profile.bundles` includes `dsh-purge` | Reinstall with `dsh plugin add`; fully exit and restart |
+| No "y·破甲" entry after installation | `dsh.profile.bundles` includes `dsh-purge` | Reinstall with `dsh plugin --profile web add <tarball-or-URL>`; fully exit and restart |
+| `verify-core.mjs` reports 1 FAIL (`宿主可写性探针有结构且自洽`) | No DSH installation on this machine | Expected outside a host (83 PASS / 1 FAIL); run the self-check on a machine with DSH installed for 84 PASS / 0 FAIL |
 | First open is read-only | Notice and confirmation not accepted | Clear site data and confirm again |
 | Apply fails with `EROFS` | Host tree is read-only | Keep `$DSH_HOME` writable; Apply uses the runtime overlay |
 | "Sentinel without backup" intermediate state | Patch traces but no `.dshpurge.bak` | Do not use `--force`; run `--revert --force`, or reinstall the same host version to restore official files |

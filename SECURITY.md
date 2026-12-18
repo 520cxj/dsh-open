@@ -16,9 +16,9 @@
 
 ## Supported versions / 支持版本
 
-Security fixes target the current release line and supported host range stated in the README: plugin **3.4.1**, host **DSH 0.3.x** (`0.3.0-rc.1` – `0.3.0-rc.4` and `0.3.x` stable, `>=0.3.0-rc.1 <0.4.0-rc.0`), Node.js `>= 24.9.0`. Hosts outside the declared range are not supported.
+Security fixes target the current release line and supported host range stated in the README: plugin **3.4.1**, host **DSH 0.3.x** (`0.3.0-rc.1` – `0.3.0-rc.4` and `0.3.x` stable, `>=0.3.0-rc.1 <0.4.0-rc.0`), Node.js `>= 24.9.0`. Hosts outside the declared range are not supported. `0.3.0-rc.3` is the reference host; `rc.1`, `rc.2` and `rc.4` are covered by installer compatibility evaluation and range-vector tests only.
 
-安全修复只针对 README 标明的当前版本线与支持宿主范围：插件 **3.4.1**、宿主 **DSH 0.3.x**（`0.3.0-rc.1` – `0.3.0-rc.4` 及 `0.3.x` 正式版，`>=0.3.0-rc.1 <0.4.0-rc.0`）、Node.js `>= 24.9.0`。声明范围之外的宿主不在支持范围内。
+安全修复只针对 README 标明的当前版本线与支持宿主范围：插件 **3.4.1**、宿主 **DSH 0.3.x**（`0.3.0-rc.1` – `0.3.0-rc.4` 及 `0.3.x` 正式版，`>=0.3.0-rc.1 <0.4.0-rc.0`）、Node.js `>= 24.9.0`。声明范围之外的宿主不在支持范围内。`0.3.0-rc.3` 是参考宿主；`rc.1`、`rc.2`、`rc.4` 仅做了安装器兼容判定与区间向量验证。
 
 ## Release verification / 发布包校验
 
@@ -30,9 +30,11 @@ node --test scripts/armor-check.test.mjs scripts/runtime-guard.test.mjs scripts/
 node scripts/stamp-build.mjs --check
 ```
 
+`verify-core.mjs` expects a DSH host on the machine: on a host the reference result is 84 PASS / 0 FAIL; without one it reports 83 PASS / 1 FAIL (`no_host`) and that failure is expected.
+
 Report mismatches between packaged files and the `files` list in `package.json`, a failing `buildHash`, or incorrect build metadata. Release packages are also checked against the SHA-256 digest recorded on the GitHub Release asset.
 
-发布包名为 `dsh-open-<版本>.tgz`，SHA-256 校验值见对应 Release 说明及 GitHub 资产摘要。解包后运行上述命令；若文件清单与 `package.json` 的 `files` 不符、`buildHash` 校验失败或构建元数据不正确，请报告。发布包同时按 GitHub Release 资产记录的 SHA-256 摘要核对。
+发布包名为 `dsh-open-<版本>.tgz`，SHA-256 校验值见对应 Release 说明及 GitHub 资产摘要。解包后运行上述命令；`verify-core.mjs` 需要机器上装有 DSH：宿主上参考结果为 84 PASS / 0 FAIL，未安装 DSH 时为 83 PASS / 1 FAIL（`no_host`），属预期。若文件清单与 `package.json` 的 `files` 不符、`buildHash` 校验失败或构建元数据不正确，请报告。发布包同时按 GitHub Release 资产记录的 SHA-256 摘要核对。
 
 ## Patch, backup, and local HTTP / 补丁、备份与本地接口
 
