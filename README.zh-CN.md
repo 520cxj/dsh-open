@@ -120,6 +120,7 @@ node scripts/stamp-build.mjs --check
 | [README.zh-CN.md](README.zh-CN.md) | 简体中文总览（本文件） |
 | [INSTALL.md](INSTALL.md) | 安装、升级、校验与排查（英文） |
 | [INSTALL.zh-CN.md](INSTALL.zh-CN.md) | 安装、升级、校验与排查（中文） |
+| [CHANGELOG.md](CHANGELOG.md) | 版本索引与各版说明入口 |
 | [SECURITY.md](SECURITY.md) | 安全策略与报告流程（中英） |
 | [LICENSE](LICENSE) | MIT 许可证 |
 | [NOTICE](NOTICE) | 第三方声明、上游许可、贡献与免责声明 |
