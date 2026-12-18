@@ -32,7 +32,7 @@ node scripts/stamp-build.mjs --check
 
 Report mismatches between packaged files and the `files` list in `package.json`, a failing `buildHash`, or incorrect build metadata. Release packages are also checked against the SHA-256 digest recorded on the GitHub Release asset.
 
-发布包名为 `dsh-open-<版本>.tgz`，随附 SHA-256 校验值。解包后运行上述命令；若文件清单与 `package.json` 的 `files` 不符、`buildHash` 校验失败或构建元数据不正确，请报告。发布包同时按 GitHub Release 资产记录的 SHA-256 摘要核对。
+发布包名为 `dsh-open-<版本>.tgz`，SHA-256 校验值见对应 Release 说明及 GitHub 资产摘要。解包后运行上述命令；若文件清单与 `package.json` 的 `files` 不符、`buildHash` 校验失败或构建元数据不正确，请报告。发布包同时按 GitHub Release 资产记录的 SHA-256 摘要核对。
 
 ## Patch, backup, and local HTTP / 补丁、备份与本地接口
 
