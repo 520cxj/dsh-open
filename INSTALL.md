@@ -16,7 +16,7 @@
 From the published release tarball:
 
 ```bash
-dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/测试/dsh-open-3.4.1.tgz
+dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/v3.4.1/dsh-open-3.4.1.tgz
 ```
 
 From a local tarball:
@@ -47,7 +47,7 @@ The built-in updater in 3.4.1 points at `520cxj/dsh-open` and accepts a stable R
 dsh plugin --profile web remove dsh-purge
 
 # 2) Install the new release
-dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/测试/dsh-open-3.4.1.tgz
+dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/v3.4.1/dsh-open-3.4.1.tgz
 
 # 3) Fully exit and restart → panel 应用 → restart again
 ```
