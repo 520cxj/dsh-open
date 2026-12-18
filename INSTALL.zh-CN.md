@@ -16,7 +16,7 @@
 从已发布的 Release 包安装：
 
 ```bash
-dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/测试/dsh-open-3.4.1.tgz
+dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/v3.4.1/dsh-open-3.4.1.tgz
 ```
 
 从本地 tarball 安装：
@@ -47,7 +47,7 @@ dsh plugin --profile web add ./dsh-open-3.4.1.tgz
 dsh plugin --profile web remove dsh-purge
 
 # 2) 安装新版本
-dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/测试/dsh-open-3.4.1.tgz
+dsh plugin --profile web add https://github.com/520cxj/dsh-open/releases/download/v3.4.1/dsh-open-3.4.1.tgz
 
 # 3) 完全退出并重启 → 面板 应用 → 再次重启
 ```
